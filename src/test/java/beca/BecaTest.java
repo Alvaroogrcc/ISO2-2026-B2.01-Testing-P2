@@ -101,4 +101,26 @@ class BecaTest {
                     gradoDiscapacidad, numeroHermanos));
         }
     }
+
+    @Nested
+    @DisplayName("Apartado 8. Cobertura de decisiones (8 casos)")
+    class Decisiones {
+
+        @ParameterizedTest(name = "caso {index}: nota={0}, renta={1}, dist={2}, disc={3}, herm={4} -> {5}")
+        @CsvSource({
+            "-1, 5000, 25, 10, 1, error",
+            "6, 10000, 10, 50, 1, Beca de Inclusion",
+            "9, 25000, 10, 10, 1, Beca de Excelencia",
+            "7, 15000, 60, 10, 1, Beca de Residencia",
+            "5.5, 10000, 10, 10, 4, Beca de Familia Numerosa",
+            "2, 25000, 10, 10, 0, Sin Beca",
+            "9.5, 5000, 10, 50, 1, Beca de Inclusion",
+            "9, 10000, 10, 10, 5, Beca de Excelencia"
+        })
+        void casosDecisiones(double notaMedia, double rentaFamiliar, double distanciaCampus,
+                double gradoDiscapacidad, int numeroHermanos, String esperado) {
+            assertEquals(esperado, ejecutar(notaMedia, rentaFamiliar, distanciaCampus,
+                    gradoDiscapacidad, numeroHermanos));
+        }
+    }
 }
