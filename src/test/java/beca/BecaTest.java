@@ -1,7 +1,60 @@
 package beca;
 
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 /**
  * Implementacion JUnit Paso 3 (Victor/Juan)
+ *
+ * Implementa los conjuntos de casos de prueba disenados en DisenoPruebas.md
+ * (Paso 2, Raul/Abraham): each use, pairwise, cobertura de decisiones y MC/DC.
+ *
+ * Columnas de cada caso: notaMedia, rentaFamiliar, distanciaCampus,
+ * gradoDiscapacidad, numeroHermanos, resultado esperado.
+ * NaN e Infinity son los valores que el diseno escribe como NaN y +∞.
  */
 class BecaTest {
+
+    /** Ejecuta la unidad de prueba con los cinco datos de entrada. */
+    private static String ejecutar(double notaMedia, double rentaFamiliar,
+            double distanciaCampus, double gradoDiscapacidad, int numeroHermanos) {
+        return Beca.determinarBeca(notaMedia, rentaFamiliar, distanciaCampus,
+                gradoDiscapacidad, numeroHermanos);
+    }
+
+    @Nested
+    @DisplayName("Apartado 6. Each use (18 casos)")
+    class EachUse {
+
+        @ParameterizedTest(name = "caso {index}: nota={0}, renta={1}, dist={2}, disc={3}, herm={4} -> {5}")
+        @CsvSource({
+            "-1, 5000, 25, 10, 1, error",
+            "-0.1, 5000, 25, 10, 1, error",
+            "0, 17000, 100, 50, 5, Sin Beca",
+            "2, 25000, 25, 10, 1, Sin Beca",
+            "4.9, 40000, 100, 50, 5, Sin Beca",
+            "5, 10000, 10, 10, 3, Beca de Familia Numerosa",
+            "5.5, 16000, 100, 10, 1, Sin Beca",
+            "6.4, 19000, 100, 10, 5, Sin Beca",
+            "6.5, 19999, 100, 10, 1, Beca de Residencia",
+            "7.5, 20000, 100, 10, 5, Sin Beca",
+            "8.4, 25000, 100, 10, 1, Sin Beca",
+            "8.5, 29999, 25, 10, 5, Beca de Excelencia",
+            "9.5, 30000, 100, 50, 1, Beca de Inclusion",
+            "10, 30000, 25, 10, 5, Sin Beca",
+            "10.1, 5000, 25, 10, 1, error",
+            "11, 5000, 25, 10, 1, error",
+            "NaN, 5000, 25, 10, 1, error",
+            "Infinity, 5000, 25, 10, 1, error"
+        })
+        void casosEachUse(double notaMedia, double rentaFamiliar, double distanciaCampus,
+                double gradoDiscapacidad, int numeroHermanos, String esperado) {
+            assertEquals(esperado, ejecutar(notaMedia, rentaFamiliar, distanciaCampus,
+                    gradoDiscapacidad, numeroHermanos));
+        }
+    }
 }
