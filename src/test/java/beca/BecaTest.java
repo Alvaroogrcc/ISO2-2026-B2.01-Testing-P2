@@ -57,4 +57,48 @@ class BecaTest {
                     gradoDiscapacidad, numeroHermanos));
         }
     }
+
+    @Nested
+    @DisplayName("Apartado 7. Pairwise (30 casos)")
+    class Pairwise {
+
+        @ParameterizedTest(name = "caso {index}: nota={0}, renta={1}, dist={2}, disc={3}, herm={4} -> {5}")
+        @CsvSource({
+            "-1, -1000, -5, 150, -2, error",
+            "-1, 5000, 25, 10, 1, error",
+            "-1, 17000, 100, 50, 5, error",
+            "-1, 25000, -5, -5, -2, error",
+            "-1, 40000, 25, 10, 1, error",
+            "2, -1000, 100, 150, 5, error",
+            "2, 5000, 25, -5, -2, error",
+            "2, 17000, 100, 10, 5, Sin Beca",
+            "2, 25000, 25, 50, 1, Sin Beca",
+            "2, 40000, 100, 10, 5, Sin Beca",
+            "5.5, -1000, 25, 50, 1, error",
+            "5.5, 5000, 100, 10, 5, Beca de Familia Numerosa",
+            "5.5, 17000, 25, 50, 1, Beca de Inclusion",
+            "5.5, 25000, 100, 10, 5, Sin Beca",
+            "5.5, 40000, 25, 50, 1, Beca de Inclusion",
+            "7.5, -1000, 100, 10, 5, error",
+            "7.5, 5000, 25, 50, 1, Beca de Inclusion",
+            "7.5, 17000, 100, 10, 5, Beca de Residencia",
+            "7.5, 25000, 25, 50, 1, Beca de Inclusion",
+            "7.5, 40000, 100, 10, 5, Sin Beca",
+            "9.5, -1000, 25, 10, 1, error",
+            "9.5, 5000, 100, 50, 5, Beca de Inclusion",
+            "9.5, 17000, 25, 10, 1, Beca de Excelencia",
+            "9.5, 25000, 100, 10, 5, Beca de Excelencia",
+            "9.5, 40000, 25, 50, 1, Beca de Inclusion",
+            "11, -1000, 100, 150, -2, error",
+            "11, 5000, 25, 10, 5, error",
+            "11, 17000, 100, 50, 1, error",
+            "11, 25000, -5, -5, -2, error",
+            "11, 40000, 25, 10, 5, error"
+        })
+        void casosPairwise(double notaMedia, double rentaFamiliar, double distanciaCampus,
+                double gradoDiscapacidad, int numeroHermanos, String esperado) {
+            assertEquals(esperado, ejecutar(notaMedia, rentaFamiliar, distanciaCampus,
+                    gradoDiscapacidad, numeroHermanos));
+        }
+    }
 }
