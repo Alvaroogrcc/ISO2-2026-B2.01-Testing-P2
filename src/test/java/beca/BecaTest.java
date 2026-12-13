@@ -123,4 +123,43 @@ class BecaTest {
                     gradoDiscapacidad, numeroHermanos));
         }
     }
+
+    @Nested
+    @DisplayName("Apartado 9. MC/DC (25 casos)")
+    class Mcdc {
+
+        @ParameterizedTest(name = "caso {index}: nota={0}, renta={1}, dist={2}, disc={3}, herm={4} -> {5}")
+        @CsvSource({
+            "NaN, 5000, 25, 10, 1, error",
+            "-1, 5000, 25, 10, 1, error",
+            "11, 5000, 25, 10, 1, error",
+            "5, Infinity, 25, 10, 1, error",
+            "5, -1, 25, 10, 1, error",
+            "5, 5000, NaN, 10, 1, error",
+            "5, 5000, -1, 10, 1, error",
+            "5, 5000, 25, NaN, 1, error",
+            "5, 5000, 25, -1, 1, error",
+            "5, 5000, 25, 101, 1, error",
+            "5, 5000, 25, 10, -1, error",
+            "6, 10000, 10, 50, 1, Beca de Inclusion",
+            "6, 10000, 10, 10, 1, Sin Beca",
+            "2, 10000, 10, 33, 1, Sin Beca",
+            "9, 25000, 10, 10, 1, Beca de Excelencia",
+            "9, 30000, 10, 10, 1, Sin Beca",
+            "8.4, 25000, 10, 10, 1, Sin Beca",
+            "7, 15000, 60, 10, 1, Beca de Residencia",
+            "7, 20000, 60, 10, 1, Sin Beca",
+            "7, 15000, 50, 10, 1, Sin Beca",
+            "6, 15000, 60, 10, 1, Sin Beca",
+            "5.5, 10000, 10, 10, 3, Beca de Familia Numerosa",
+            "5.5, 10000, 10, 10, 1, Sin Beca",
+            "5.5, 15000, 10, 10, 3, Sin Beca",
+            "4, 10000, 10, 10, 3, Sin Beca"
+        })
+        void casosMcdc(double notaMedia, double rentaFamiliar, double distanciaCampus,
+                double gradoDiscapacidad, int numeroHermanos, String esperado) {
+            assertEquals(esperado, ejecutar(notaMedia, rentaFamiliar, distanciaCampus,
+                    gradoDiscapacidad, numeroHermanos));
+        }
+    }
 }
